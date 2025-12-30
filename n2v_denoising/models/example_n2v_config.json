@@ -1,0 +1,91 @@
+{
+  "algorithm_config": {
+    "name": "N2V",
+    "n2v_algorithm_config": {
+      "n2v_manipulate_config": {
+        "name": "N2VManipulate",
+        "structN2Vmask": false
+      }
+    }
+  },
+  "architecture_config": {
+    "name": "UNet",
+    "unet_config": {
+      "depth": 2,
+      "num_channels_init": 32,
+      "kernel_size": 3,
+      "pooling_kernel_size": 2,
+      "normalization": "BatchNorm",
+      "activation": "ReLU",
+      "output_activation": "Identity",
+      "skip_connections": true
+    }
+  },
+  "data_config": {
+    "axes": "SYX",
+    "patch_size": [
+      128,
+      128
+    ],
+    "patching_strategy_config": {
+      "name": "RandomPatching",
+      "random_patching_config": {
+        "num_patches_per_image": 1
+      }
+    },
+    "patch_filter_config": {
+      "name": "MeanStdFilter",
+      "meanstd_filter_config": {
+        "min_mean": 0.01,
+        "max_mean": null,
+        "min_std": 0.01,
+        "max_std": null
+      }
+    },
+    "transforms": [
+      {
+        "name": "XYFlip",
+        "flip_x": true,
+        "flip_y": true,
+        "p": 0.5
+      },
+      {
+        "name": "XYRandomRotate90",
+        "p": 0.5
+      }
+    ],
+    "train_dataloader_params": {
+      "batch_size": 16,
+      "num_workers": 4,
+      "pin_memory": true,
+      "shuffle": true
+    },
+    "val_dataloader_params": {
+      "batch_size": 16,
+      "num_workers": 4,
+      "pin_memory": true
+    }
+  },
+  "training_config": {
+    "num_epochs": 50,
+    "learning_rate": 0.0004,
+    "accumulate_grad_batches": 1,
+    "check_val_every_n_epoch": 1,
+    "checkpoint_callback": {
+      "monitor": "val_loss",
+      "mode": "min",
+      "save_top_k": 3,
+      "save_last": true,
+      "save_weights_only": false,
+      "auto_insert_metric_name": false,
+      "verbose": false
+    },
+    "gradient_clip_algorithm": "norm",
+    "precision": "32"
+  },
+  "loss_config": {
+    "name": "MSE"
+  },
+  "experiment_name": "example_n2v",
+  "version": "0.1.0"
+}

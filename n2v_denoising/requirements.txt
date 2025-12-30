@@ -1,0 +1,11 @@
+careamics
+careamics-portfolio
+numpy>=1.21.0
+tifffile>=2021.0.0
+matplotlib>=3.5.0
+scikit-image>=0.19.0
+torch>=1.10.0
+torchvision>=0.11.0
+tqdm>=4.62.0
+opencv-python>=4.5.0
+

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data and Models
+*.pth
+*.onnx
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.avi
+datasets/
+results/
+checkpoints/
+input/
+output/
+data/
+downloadpth/
+
+# System
+.DS_Store
